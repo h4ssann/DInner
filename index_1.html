@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Special Invitation 💌</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; }
+    .page { display: none; min-height: 100vh; padding: 2rem 1rem; flex-direction: column; align-items: center; justify-content: center; }
+    .page.active { display: flex; }
+    #page1 { background: linear-gradient(135deg, #fff5f7 0%, #fff0f5 100%); position: relative; overflow: hidden; }
+    .heart-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; z-index: 0; }
+    .heart-bg span { position: absolute; opacity: 0.08; animation: floatUp 6s infinite linear; }
+    @keyframes floatUp { 0% { transform: translateY(100vh) rotate(0deg); opacity: 0.1; } 100% { transform: translateY(-100px) rotate(360deg); opacity: 0; } }
+    .page1-content { position: relative; z-index: 1; text-align: center; max-width: 480px; }
+    .emoji-top { font-size: 3rem; margin-bottom: 1rem; display: block; animation: pulse 2s infinite ease-in-out; }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+    .main-heading { font-size: clamp(1.6rem, 5vw, 2.4rem); font-weight: 600; color: #c0406a; line-height: 1.3; margin-bottom: 0.5rem; }
+    .sub-text { font-size: 1rem; color: #999; margin-bottom: 2.5rem; }
+    .btns-row { position: relative; height: 60px; display: flex; justify-content: center; align-items: center; }
+    .btn-yes { background: #e8416a; color: #fff; border: none; padding: 0.85rem 2.5rem; border-radius: 50px; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; box-shadow: 0 4px 18px #e8416a44; }
+    .btn-yes:hover { transform: scale(1.07); box-shadow: 0 6px 24px #e8416a66; }
+    .btn-no { background: #fff; color: #c0406a; border: 2px solid #e8416a; padding: 0.85rem 2.5rem; border-radius: 50px; font-size: 1.1rem; font-weight: 600; cursor: pointer; position: absolute; transition: left 0.08s, top 0.08s; white-space: nowrap; left: 220px; top: 0; }
+    #page2 { background: #fff9fb; }
+    .page2-content { text-align: center; max-width: 560px; width: 100%; }
+    .page2-heading { font-size: 1.6rem; font-weight: 600; color: #c0406a; margin-bottom: 0.3rem; }
+    .page2-sub { color: #aaa; font-size: 0.95rem; margin-bottom: 2rem; }
+    .food-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-bottom: 2rem; }
+    .food-card { background: #fff; border: 2px solid #f0d0dc; border-radius: 20px; padding: 1.5rem 1rem 1.2rem; cursor: pointer; transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s; }
+    .food-card:hover { border-color: #e8416a; transform: translateY(-4px); box-shadow: 0 8px 28px #e8416a22; }
+    .food-card.selected { border-color: #e8416a; box-shadow: 0 8px 28px #e8416a33; background: #fff5f7; }
+    .food-img { font-size: 3.5rem; margin-bottom: 0.7rem; display: block; }
+    .food-name { font-weight: 600; font-size: 1.1rem; color: #333; margin-bottom: 0.3rem; }
+    .food-desc { font-size: 0.82rem; color: #aaa; }
+    #page3 { background: #fff9fb; }
+    .page3-content { text-align: center; max-width: 520px; width: 100%; }
+    .page3-heading { font-size: 1.4rem; font-weight: 600; color: #c0406a; margin-bottom: 0.3rem; }
+    .page3-sub { color: #aaa; font-size: 0.9rem; margin-bottom: 1.8rem; }
+    .datetime-box { background: #fff; border: 1.5px solid #f0d0dc; border-radius: 16px; padding: 1.5rem; margin-bottom: 1.5rem; text-align: left; }
+    .field-label { font-size: 0.82rem; color: #c0406a; font-weight: 600; margin-bottom: 0.4rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    input[type="date"], input[type="time"] { width: 100%; padding: 0.7rem 1rem; border: 1.5px solid #f0d0dc; border-radius: 10px; font-size: 1rem; color: #333; outline: none; margin-bottom: 1.2rem; background: #fff; font-family: inherit; }
+    input[type="date"]:focus, input[type="time"]:focus { border-color: #e8416a; }
+    .btn-confirm { background: #e8416a; color: #fff; border: none; padding: 0.9rem 3rem; border-radius: 50px; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; box-shadow: 0 4px 18px #e8416a44; width: 100%; }
+    .btn-confirm:hover { transform: scale(1.04); box-shadow: 0 6px 24px #e8416a66; }
+    #page4 { background: linear-gradient(135deg, #fff0f5 0%, #fff5ec 100%); position: relative; overflow: hidden; }
+    .ty-content { text-align: center; max-width: 460px; position: relative; z-index: 1; }
+    .ty-emoji { font-size: 4rem; display: block; margin-bottom: 1rem; animation: bounce 1s ease-in-out 3; }
+    @keyframes bounce { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-18px); } }
+    .ty-heading { font-size: clamp(2rem, 6vw, 3rem); font-weight: 700; color: #c0406a; margin-bottom: 0.5rem; }
+    .ty-name { color: #e8416a; }
+    .ty-sub { font-size: 1rem; color: #bbb; margin-bottom: 1.5rem; }
+    .ty-detail { background: #fff; border: 1.5px solid #f0d0dc; border-radius: 16px; padding: 1rem 1.5rem; display: inline-block; text-align: left; font-size: 0.95rem; color: #555; }
+    .ty-detail span { color: #e8416a; font-weight: 600; }
+    .confetti { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; z-index: 0; }
+    .confetti-piece { position: absolute; width: 8px; height: 8px; border-radius: 2px; animation: confettiFall 4s infinite linear; }
+    @keyframes confettiFall { 0% { transform: translateY(-20px) rotate(0deg); opacity: 1; } 100% { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
+  </style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+  <div class="heart-bg" id="hearts"></div>
+  <div class="page1-content">
+    <span class="emoji-top">💌</span>
+    <h1 class="main-heading">Momal, will you have dinner with me?</h1>
+    <p class="sub-text">A special invitation, just for you</p>
+    <div class="btns-row">
+      <button class="btn-yes" onclick="goPage2()">Yes ✨</button>
+      <button class="btn-no" id="noBtn">No 😅</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+  <div class="page2-content">
+    <p style="font-size:2rem; margin-bottom:0.5rem;">🍽️</p>
+    <h2 class="page2-heading">What would you like to eat?</h2>
+    <p class="page2-sub">Choose your favorite cuisine</p>
+    <div class="food-grid">
+      <div class="food-card" onclick="selectFood(this, 'Fast Food 🍔')">
+        <span class="food-img">🍔</span>
+        <div class="food-name">Fast Food</div>
+        <div class="food-desc">Burgers, Pizza, Fries</div>
+      </div>
+      <div class="food-card" onclick="selectFood(this, 'Desi Food 🍛')">
+        <span class="food-img">🍛</span>
+        <div class="food-name">Desi Food</div>
+        <div class="food-desc">Biryani, Karahi, Nihari</div>
+      </div>
+    </div>
+    <button class="btn-confirm" id="nextToDate" onclick="goPage3()" style="opacity:0.4; pointer-events:none;">Continue →</button>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+  <div class="page3-content">
+    <p style="font-size:2rem; margin-bottom:0.5rem;">📅</p>
+    <h2 class="page3-heading">Pick a date and time</h2>
+    <p class="page3-sub">When would you like to meet?</p>
+    <div class="datetime-box">
+      <div class="field-label">📅 Date</div>
+      <input type="date" id="dinnerDate" />
+      <div class="field-label">⏰ Time</div>
+      <input type="time" id="dinnerTime" />
+    </div>
+    <button class="btn-confirm" onclick="goPage4()">Confirm 💖</button>
+  </div>
+</div>
+
+<!-- PAGE 4 -->
+<div id="page4" class="page">
+  <div class="confetti" id="confetti"></div>
+  <div class="ty-content">
+    <span class="ty-emoji">🎉</span>
+    <h1 class="ty-heading">Thank You, <span class="ty-name">Momal!</span></h1>
+    <p class="ty-sub">Your response has been received 💕</p>
+    <div class="ty-detail" id="tyDetail"></div>
+  </div>
+</div>
+
+<script>
+  let selectedFood = '';
+
+  const heartsDiv = document.getElementById('hearts');
+  const emojis = ['❤️','💕','💝','💖','✨','🌹'];
+  for (let i = 0; i < 18; i++) {
+    const s = document.createElement('span');
+    s.textContent = emojis[i % emojis.length];
+    s.style.left = (Math.random() * 100) + '%';
+    s.style.animationDelay = (Math.random() * 6) + 's';
+    s.style.animationDuration = (4 + Math.random() * 4) + 's';
+    s.style.fontSize = (0.8 + Math.random() * 1.2) + 'rem';
+    heartsDiv.appendChild(s);
+  }
+
+  const noBtn = document.getElementById('noBtn');
+  const btnsRow = noBtn.parentElement;
+  noBtn.addEventListener('mouseenter', function () {
+    const row = btnsRow.getBoundingClientRect();
+    const btnW = noBtn.offsetWidth;
+    const btnH = noBtn.offsetHeight;
+    const maxX = row.width - btnW - 10;
+    const maxY = row.height - btnH;
+    noBtn.style.left = Math.max(0, Math.random() * maxX) + 'px';
+    noBtn.style.top = Math.max(0, Math.random() * maxY) + 'px';
+  });
+
+  function goPage2() {
+    document.getElementById('page1').classList.remove('active');
+    document.getElementById('page2').classList.add('active');
+  }
+
+  function selectFood(card, food) {
+    document.querySelectorAll('.food-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    selectedFood = food;
+    const nb = document.getElementById('nextToDate');
+    nb.style.opacity = '1';
+    nb.style.pointerEvents = 'auto';
+  }
+
+  function goPage3() {
+    if (!selectedFood) return;
+    document.getElementById('page2').classList.remove('active');
+    document.getElementById('page3').classList.add('active');
+  }
+
+  function goPage4() {
+    const date = document.getElementById('dinnerDate').value;
+    const time = document.getElementById('dinnerTime').value;
+    const dateStr = date ? new Date(date).toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' }) : 'No date selected';
+    const timeStr = time || 'No time selected';
+    document.getElementById('tyDetail').innerHTML =
+      '<div style="margin-bottom:8px;">🍽️ Food: <span>' + selectedFood + '</span></div>' +
+      '<div style="margin-bottom:8px;">📅 Date: <span>' + dateStr + '</span></div>' +
+      '<div>⏰ Time: <span>' + timeStr + '</span></div>';
+    document.getElementById('page3').classList.remove('active');
+    document.getElementById('page4').classList.add('active');
+    makeConfetti();
+  }
+
+  function makeConfetti() {
+    const colors = ['#e8416a', '#ffb3c6', '#ffd700', '#c0406a', '#ff9eb5', '#ffec80'];
+    const c = document.getElementById('confetti');
+    for (let i = 0; i < 60; i++) {
+      const p = document.createElement('div');
+      p.className = 'confetti-piece';
+      p.style.left = (Math.random() * 100) + '%';
+      p.style.background = colors[Math.floor(Math.random() * colors.length)];
+      p.style.animationDelay = (Math.random() * 3) + 's';
+      p.style.animationDuration = (3 + Math.random() * 2) + 's';
+      p.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      c.appendChild(p);
+    }
+  }
+</script>
+</body>
+</html>
